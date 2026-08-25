@@ -1,139 +1,42 @@
-# 🎂 HappyBday System
+# happybday-linux-system
 
-**Celebrate your Linux system's birthday with an animated ASCII cake!**
+A simple bash script that shows an animated ASCII birthday cake when you open your terminal on your Linux system's installation anniversary.
 
-Every year, on the anniversary of your system installation, an animated cake with flickering candles will appear when you open your terminal.
+## What it does
 
-![Shell](https://img.shields.io/badge/Shell-Bash%20%7C%20Zsh-green)
-![License](https://img.shields.io/badge/License-MIT-blue)
+Every year, on the exact date your system was installed, you'll see a little cake with animated candles when you open a new terminal. That's it. Nothing fancy, just a fun reminder of how long your system has been running.
 
-## ✨ Features
+## Installation
 
-- 🎂 Animated ASCII cake with flickering candles
-- 📅 Automatically detects system installation date
-- 🔢 Shows how many years your system has been running
-- 🐚 Supports Bash and Zsh
-- ⚡ Lightweight, no external dependencies
-- 🎨 ANSI colors for a festive effect
-
-## 📦 Installation
-
-### Quick (one-liner)
-
-```bash
-git clone https://github.com/privatefound/happybday-linux-system.git && cd happybday-linux-system && ./install.sh
-```
-
-### Manual
-
-1. Clone the repository:
 ```bash
 git clone https://github.com/privatefound/happybday-linux-system.git
 cd happybday-linux-system
-```
-
-2. Run the installer:
-```bash
 ./install.sh
 ```
 
-3. Restart your shell or run:
-```bash
-source ~/.bashrc   # for Bash
-source ~/.zshrc    # for Zsh
-```
+Works with both bash and zsh.
 
-## 🗑️ Uninstall
+## Uninstall
 
 ```bash
 ./uninstall.sh
 ```
 
-## 🧪 Testing
+## Test it
 
-To test the animation without waiting for the birthday:
+If you don't want to wait for your actual system birthday:
 
 ```bash
-# Load the functions
 source ./happybday.sh
-
-# Show cake for 5 years (or any number)
-happybday_show_cake 5
+happybday_show_cake 3
 ```
 
-## 📋 How It Works
+## How it works
 
-The script:
+The script checks the creation date of your root filesystem and compares it with today's date. If they match (same month and day) and your system is at least 1 year old, it shows the cake.
 
-1. Reads the creation date of the root filesystem (`/`)
-2. If that fails, tries `/etc/machine-id` or `/etc/passwd`
-3. Compares the date (MM-DD) with today
-4. If it matches and the system is at least 1 year old → 🎂 CAKE!
+On some systems `stat /` doesn't return the real install date, so it falls back to checking `/etc/machine-id` or `/etc/passwd`.
 
-## 🎨 Preview
+## License
 
-```
-        )  (  )  (  )
-        |  |  |  |  |
-    .~~~~~~~~~~~~~~~~~~~.
-    |~~~~~~~~~~~~~~~~~~~|
-    |  🎂 Happy Birthday  |
-    |    Linux System!    |
-    |-------------------|
-    |   Running for  3    |
-    |    year(s) now!     |
-    '~~~~~~~~~~~~~~~~~~~'
-```
-
-## 📁 Project Structure
-
-```
-happybday-system/
-├── README.md          # This file
-├── happybday.sh       # Main script
-├── install.sh         # Installer for bash/zsh
-└── uninstall.sh       # Uninstaller
-```
-
-## ⚙️ Configuration
-
-The script runs automatically every time you open a terminal.
-If it's not the birthday, nothing is displayed.
-
-### Customization
-
-Edit `happybday.sh` to:
-- Change colors (variables `yellow`, `cyan`, etc.)
-- Modify the number of frames (`frames=12`)
-- Change animation speed (`delay=0.2`)
-- Customize the cake message
-
-## 🐛 Troubleshooting
-
-### "Date not detected"
-
-On some systems, `stat /` might not return the installation date.
-The script automatically tries alternative methods.
-
-To check manually:
-```bash
-stat -c %y /
-stat -c %y /etc/machine-id
-stat -c %y /etc/passwd
-```
-
-### "I want to test it today"
-
-You can force the display:
-```bash
-source happybday.sh
-happybday_show_cake $(( $(date +%Y) - 2020 ))  # Simulate age from 2020
-```
-
-## 📄 License
-
-MIT License - Use, modify, share freely!
-
----
-
-**Happy birthday to your system! 🎉🐧**
+MIT
