@@ -134,10 +134,6 @@ happybday_show_cake $(( $(date +%Y) - 2020 ))  # Simulate age from 2020
 
 MIT License - Use, modify, share freely!
 
-## 🙏 Credits
-
-Inspired by a conversation with Gemini AI.
-
 ---
 
 **Happy birthday to your system! 🎉🐧**
