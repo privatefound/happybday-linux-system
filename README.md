@@ -21,15 +21,15 @@ Every year, on the anniversary of your system installation, an animated cake wit
 ### Quick (one-liner)
 
 ```bash
-git clone https://github.com/user/happybday-system.git && cd happybday-system && ./install.sh
+git clone https://github.com/privatefound/happybday-linux-system.git && cd happybday-linux-system && ./install.sh
 ```
 
 ### Manual
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/user/happybday-system.git
-cd happybday-system
+git clone https://github.com/privatefound/happybday-linux-system.git
+cd happybday-linux-system
 ```
 
 2. Run the installer:
