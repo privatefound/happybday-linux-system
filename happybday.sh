@@ -11,7 +11,7 @@ happybday_check() {
     fi
     
     if [[ -z "$install_full" || "$install_full" == "-" ]]; then
-        install_full=$(stat -c %y /etc/passwd 2>/dev/null | cut -d' ' -f1)
+        install_full=$(stat -c %y /lost+found 2>/dev/null | cut -d' ' -f1)
     fi
     
     [[ -z "$install_full" ]] && return 1

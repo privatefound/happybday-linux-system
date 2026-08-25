@@ -35,7 +35,7 @@ happybday_show_cake 3
 
 The script checks the creation date of your root filesystem and compares it with today's date. If they match (same month and day) and your system is at least 1 year old, it shows the cake.
 
-On some systems `stat /` doesn't return the real install date, so it falls back to checking `/etc/machine-id` or `/etc/passwd`.
+On some systems `stat /` doesn't return the real install date, so it falls back to checking `/etc/machine-id` or `/lost+found`.
 
 ## License
 
