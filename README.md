@@ -1,4 +1,4 @@
-# happybday-linux-system
+# 🎂 happybday-linux-system
 
 A simple bash script that shows an animated ASCII birthday cake when you open your terminal on your Linux system's installation anniversary.
 
